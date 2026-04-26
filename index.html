@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>دار للعقارات</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <div class="nav-logo">
+    دار
+    <span>للعقارات الفاخرة</span>
+  </div>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#properties">العقارات</a></li>
+    <li><a href="#why">لماذا دار</a></li>
+    <li><a href="#areas">المناطق</a></li>
+    <li><a href="#team">فريقنا</a></li>
+    <li><a href="#contact">تواصل معنا</a></li>
+  </ul>
+  <button class="nav-cta" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">احجز استشارة</button>
+  <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-pattern"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-content">
+    <div class="hero-tag">عقارات فاخرة في مصر</div>
+    <h1>اعثر على <span class="gold">بيت أحلامك</span><br>مع دار للعقارات</h1>
+    <p>نقدم لك أرقى العقارات السكنية والتجارية في أفضل مناطق مصر، بخبرة تزيد عن ١٥ عاماً في السوق العقاري</p>
+    <div class="hero-btns">
+      <button class="btn-primary" onclick="document.getElementById('properties').scrollIntoView({behavior:'smooth'})">تصفح العقارات</button>
+      <button class="btn-outline" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">تواصل معنا</button>
+    </div>
+  </div>
+
+</section>
+
+<!-- SEARCH -->
+<div class="search-section">
+  <div class="search-bar">
+    <div class="search-field">
+      <div>
+        <label>نوع العقار</label>
+        <select id="searchType">
+          <option value="">الكل</option>
+          <option value="فيلا">فيلا</option>
+          <option value="شقة">شقة</option>
+          <option value="مكتب">مكتب</option>
+          <option value="شالية">شالية</option>
+          <option value="محل">محل تجاري</option>
+          <option value="أرض">أرض</option>
+        </select>
+      </div>
+    </div>
+    <div class="search-field">
+      <div>
+        <label>المنطقة</label>
+        <select id="searchArea">
+          <option value="">كل المناطق</option>
+          <option value="الزمالك">الزمالك</option>
+          <option value="القاهرة الجديدة">القاهرة الجديدة</option>
+          <option value="6 أكتوبر">6 أكتوبر</option>
+          <option value="الساحل الشمالي">الساحل الشمالي</option>
+          <option value="المعادي">المعادي</option>
+        </select>
+      </div>
+    </div>
+    <div class="search-field">
+      <div>
+        <label>الغرض</label>
+        <select id="searchPurpose">
+          <option value="">للبيع والإيجار</option>
+          <option value="للبيع">للبيع</option>
+          <option value="للإيجار">للإيجار</option>
+        </select>
+      </div>
+    </div>
+    <div class="search-field">
+      <div>
+        <label>الميزانية</label>
+        <input type="text" placeholder="مثال: ٥٠٠٠٠٠٠ جنيه">
+      </div>
+    </div>
+    <button class="search-btn" onclick="doSearch()">🔍 بحث</button>
+  </div>
+</div>
+
+<!-- PROPERTIES -->
+<section class="properties" id="properties">
+  <div class="section-header reveal">
+    <span class="section-tag">عقاراتنا المميزة</span>
+    <h2 class="section-title">اكتشف أرقى العقارات</h2>
+    <div class="divider"></div>
+    <p class="section-sub">مجموعة مختارة بعناية من أفضل العقارات في مصر لتناسب جميع الاحتياجات والميزانيات</p>
+  </div>
+
+  <div class="filter-tabs" id="filterTabs">
+    <button class="filter-tab active" onclick="filterProps('الكل', this)">الكل</button>
+    <button class="filter-tab" onclick="filterProps('فيلا', this)">فيلات</button>
+    <button class="filter-tab" onclick="filterProps('شقة', this)">شقق</button>
+    <button class="filter-tab" onclick="filterProps('مكتب', this)">مكاتب</button>
+    <button class="filter-tab" onclick="filterProps('شالية', this)">شاليهات</button>
+    <button class="filter-tab" onclick="filterProps('محل', this)">محلات تجارية</button>
+  </div>
+
+  <div class="props-grid" id="propsGrid"></div>
+</section>
+
+<!-- WHY US -->
+<section class="why" id="why">
+  <div class="why-grid">
+    <div class="why-visual reveal">
+      <div class="why-main-img">🏛️</div>
+      <div class="why-accent-img">🌿</div>
+      <div class="why-badge-years">
+        <div class="num">١٥</div>
+        <div class="txt">سنة خبرة</div>
+      </div>
+    </div>
+    <div class="reveal">
+      <span class="section-tag">لماذا تختارنا</span>
+      <h2 class="section-title">نحن نفهم ما تبحث عنه</h2>
+      <div class="divider" style="margin: 1.5rem 0;"></div>
+      <p style="color:var(--text-muted); font-weight:300; line-height:1.8; margin-bottom:1rem;">دار للعقارات ليست مجرد وساطة عقارية، بل شريكك الموثوق في اتخاذ أهم قرارات حياتك. نحن نضع مصلحتك أولاً في كل خطوة</p>
+      <div class="why-features">
+        <div class="why-feat">
+          <div class="feat-icon">🎯</div>
+          <div>
+            <div class="feat-title">استشارة مجانية</div>
+            <div class="feat-desc">نقدم استشارات عقارية مجانية ومتخصصة لمساعدتك في اتخاذ القرار الأمثل</div>
+          </div>
+        </div>
+        <div class="why-feat">
+          <div class="feat-icon">🔑</div>
+          <div>
+            <div class="feat-title">ضمان القانوني</div>
+            <div class="feat-desc">فريق قانوني متكامل يضمن سلامة جميع العقود والإجراءات القانونية</div>
+          </div>
+        </div>
+        <div class="why-feat">
+          <div class="feat-icon">📍</div>
+          <div>
+            <div class="feat-title">تغطية شاملة</div>
+            <div class="feat-desc">نغطي جميع مناطق مصر من القاهرة إلى الساحل الشمالي والصعيد</div>
+          </div>
+        </div>
+        <div class="why-feat">
+          <div class="feat-icon">💎</div>
+          <div>
+            <div class="feat-title">عقارات مختارة</div>
+            <div class="feat-desc">نختار لك فقط أفضل العقارات التي تمر بمعايير جودة صارمة</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AREAS -->
+<section class="neighborhoods" id="areas">
+  <div class="section-header reveal">
+    <span class="section-tag">أبرز المناطق</span>
+    <h2 class="section-title">اختر موقعك المثالي</h2>
+    <div class="divider"></div>
+  </div>
+  <div class="areas-grid reveal">
+    <div class="area-card">
+      <div class="area-bg area-zamalek">🏛️</div>
+      <div class="area-overlay"></div>
+      <div class="area-info">
+        <div class="area-name">الزمالك</div>
+        <div class="area-count">٤٢ عقار متاح</div>
+      </div>
+    </div>
+    <div class="area-card">
+      <div class="area-bg area-new-cairo">🌆</div>
+      <div class="area-overlay"></div>
+      <div class="area-info">
+        <div class="area-name">القاهرة الجديدة</div>
+        <div class="area-count">٨٧ عقار متاح</div>
+      </div>
+    </div>
+    <div class="area-card">
+      <div class="area-bg area-6oct">🏙️</div>
+      <div class="area-overlay"></div>
+      <div class="area-info">
+        <div class="area-name">6 أكتوبر</div>
+        <div class="area-count">٦٣ عقار متاح</div>
+      </div>
+    </div>
+    <div class="area-card">
+      <div class="area-bg area-sahel">🌊</div>
+      <div class="area-overlay"></div>
+      <div class="area-info">
+        <div class="area-name">الساحل الشمالي</div>
+        <div class="area-count">٣٥ عقار متاح</div>
+      </div>
+    </div>
+    <div class="area-card">
+      <div class="area-bg area-maadi">🌳</div>
+      <div class="area-overlay"></div>
+      <div class="area-info">
+        <div class="area-name">المعادي</div>
+        <div class="area-count">٢٩ عقار متاح</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section class="team" id="team">
+  <div class="section-header reveal">
+    <span class="section-tag">فريق المتخصصين</span>
+    <h2 class="section-title">خبراؤنا في خدمتك</h2>
+    <div class="divider"></div>
+  </div>
+  <div class="team-grid reveal">
+    <div class="team-card">
+      <div class="team-avatar" style="background:linear-gradient(135deg,#1a2a1a,#2a3a1a);">👨‍💼</div>
+      <div class="team-name">أحمد السيد</div>
+      <div class="team-role">مدير المبيعات</div>
+      <div class="team-phone">010000000000</div>
+    </div>
+    <div class="team-card">
+      <div class="team-avatar" style="background:linear-gradient(135deg,#1a1a2a,#2a1a3a);">👩‍💼</div>
+      <div class="team-name">منى إبراهيم</div>
+      <div class="team-role">مستشارة عقارية</div>
+      <div class="team-phone">0100000000</div>
+    </div>
+    <div class="team-card">
+      <div class="team-avatar" style="background:linear-gradient(135deg,#2a1a1a,#3a2a1a);">👨‍💼</div>
+      <div class="team-name">محمد فاروق</div>
+      <div class="team-role">خبير تقييم عقاري</div>
+      <div class="team-phone">01200000000</div>
+    </div>
+    <div class="team-card">
+      <div class="team-avatar" style="background:linear-gradient(135deg,#1a2a2a,#2a3a2a);">👩‍💼</div>
+      <div class="team-name">نور الدين</div>
+      <div class="team-role">مديرة التسويق</div>
+      <div class="team-phone">0130000000000</div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials" id="testimonials">
+  <div class="section-header reveal">
+    <span class="section-tag">آراء عملائنا</span>
+    <h2 class="section-title">ماذا يقول عملاؤنا</h2>
+    <div class="divider"></div>
+  </div>
+  <div class="testi-grid reveal">
+    <div class="testi-card">
+      <div class="stars">★★★★★</div>
+      <p class="testi-text">تجربة رائعة مع دار للعقارات. الفريق محترف جداً وساعدني في إيجاد شقة أحلامي في القاهرة الجديدة بأفضل سعر ممكن. أنصح الجميع بالتعامل معهم.</p>
+      <div class="testi-author">
+        <div class="testi-av">😊</div>
+        <div>
+          <div class="testi-name">خالد منصور</div>
+          <div class="testi-loc">القاهرة الجديدة</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div class="stars">★★★★★</div>
+      <p class="testi-text">من أفضل شركات العقارات في مصر. الشفافية في التعامل والدعم القانوني المتميز جعل عملية شراء الفيلا سهلة ومريحة جداً. شكراً لفريق دار.</p>
+      <div class="testi-author">
+        <div class="testi-av">😄</div>
+        <div>
+          <div class="testi-name">هبة الله سعد</div>
+          <div class="testi-loc">الزمالك</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div class="stars">★★★★★</div>
+      <p class="testi-text">اشتريت شالية في الساحل الشمالي بعد بحث طويل. فريق دار وفر لي خيارات متنوعة وساعدني في المفاوضات وإتمام الصفقة في وقت قياسي.</p>
+      <div class="testi-author">
+        <div class="testi-av">🙂</div>
+        <div>
+          <div class="testi-name">طارق الجوهري</div>
+          <div class="testi-loc">الساحل الشمالي</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<div class="cta-section">
+  <div class="cta-glow"></div>
+  <span class="section-tag">ابدأ رحلتك العقارية</span>
+  <h2>هل أنت مستعد للعثور على عقارك المثالي؟</h2>
+  <p>تواصل معنا اليوم واحصل على استشارة مجانية من خبرائنا المتخصصين</p>
+  <div class="cta-btns">
+    <button class="btn-primary" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">احجز استشارة مجانية</button>
+    <button class="btn-outline" onclick="document.getElementById('properties').scrollIntoView({behavior:'smooth'})">تصفح العقارات</button>
+  </div>
+</div>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="contact-grid">
+    <div class="reveal">
+      <span class="section-tag">تواصل معنا</span>
+      <h3>نحن هنا لمساعدتك</h3>
+      <p>فريقنا المتخصص على أتم الاستعداد للإجابة على جميع استفساراتك وتقديم المساعدة اللازمة</p>
+      <div class="contact-details">
+        <div class="contact-item">
+          <div class="contact-icon">📍</div>
+          <div class="contact-text">
+            <strong>العنوان</strong>
+            <span>١٢ شارع النيل، الزمالك، القاهرة</span>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">📞</div>
+          <div class="contact-text">
+            <strong>الهاتف</strong>
+            <span>01000000000 — 01100000000</span>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">✉️</div>
+          <div class="contact-text">
+            <strong>البريد الإلكتروني</strong>
+            <span>info@dar-realestate.com</span>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">🕐</div>
+          <div class="contact-text">
+            <strong>ساعات العمل</strong>
+            <span>السبت — الخميس: ٩ص — ٩م</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <form class="contact-form reveal" onsubmit="submitForm(event)">
+      <div class="form-row">
+        <div class="form-group">
+          <label>الاسم الكامل</label>
+          <input type="text" placeholder="اكتب اسمك" required>
+        </div>
+        <div class="form-group">
+          <label>رقم الهاتف</label>
+          <input type="tel" placeholder="01XXXXXXXXX" required>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>البريد الإلكتروني</label>
+        <input type="email" placeholder="example@email.com">
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>نوع العقار</label>
+          <select>
+            <option value="">اختر النوع</option>
+            <option>فيلا</option>
+            <option>شقة</option>
+            <option>مكتب</option>
+            <option>شالية</option>
+            <option>محل تجاري</option>
+            <option>أرض</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>الغرض</label>
+          <select>
+            <option>شراء</option>
+            <option>إيجار</option>
+            <option>استثمار</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>رسالتك</label>
+        <textarea placeholder="اكتب تفاصيل ما تبحث عنه..."></textarea>
+      </div>
+      <button type="submit" class="form-submit">إرسال الطلب ←</button>
+    </form>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="nav-logo" style="margin-bottom:0.5rem;">دار <span>للعقارات الفاخرة</span></div>
+      <p>شريكك الموثوق في عالم العقارات منذ ٢٠٠٩. نقدم أرقى العقارات في أفضل مناطق مصر بخدمة احترافية متميزة.</p>
+    </div>
+    <div class="footer-col">
+      <h4>روابط سريعة</h4>
+      <ul>
+        <li><a href="#home">الرئيسية</a></li>
+        <li><a href="#properties">العقارات</a></li>
+        <li><a href="#areas">المناطق</a></li>
+        <li><a href="#team">فريقنا</a></li>
+        <li><a href="#contact">تواصل معنا</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>خدماتنا</h4>
+      <ul>
+        <li><a href="#">بيع العقارات</a></li>
+        <li><a href="#">إيجار العقارات</a></li>
+        <li><a href="#">تقييم عقاري</a></li>
+        <li><a href="#">استشارات قانونية</a></li>
+        <li><a href="#">إدارة الأملاك</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>المناطق</h4>
+      <ul>
+        <li><a href="#">الزمالك</a></li>
+        <li><a href="#">القاهرة الجديدة</a></li>
+        <li><a href="#">6 أكتوبر</a></li>
+        <li><a href="#">الساحل الشمالي</a></li>
+        <li><a href="#">المعادي</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© ٢٠٢٥ دار للعقارات. جميع الحقوق محفوظة</p>
+    <div class="social-links">
+      <a class="social-link" href="#">f</a>
+      <a class="social-link" href="#">in</a>
+      <a class="social-link" href="#">ig</a>
+      <a class="social-link" href="#">yt</a>
+    </div>
+  </div>
+</footer>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
+  <div class="modal" id="modalContent">
+    <button class="modal-close" onclick="closeModalBtn()">✕</button>
+    <div class="modal-img" id="modalImg"></div>
+    <div class="modal-type" id="modalType" style="font-size:0.75rem;color:var(--gold);letter-spacing:2px;margin-bottom:0.5rem;"></div>
+    <div class="modal-title" id="modalTitle"></div>
+    <div class="modal-loc" id="modalLoc"></div>
+    <div class="modal-price-big" id="modalPrice"></div>
+    <div class="modal-specs" id="modalSpecs"></div>
+    <div class="modal-desc" id="modalDesc"></div>
+    <div class="modal-actions">
+      <button class="btn-primary" onclick="showToast('تم إرسال طلبك! سيتواصل معك أحد مستشارينا قريباً')">طلب معاينة</button>
+      <button class="btn-outline" onclick="showToast('تم إضافة العقار للمفضلة ❤️')">إضافة للمفضلة</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<!-- SCROLL TO TOP -->
+<button class="scroll-top" id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+<script src="./main.js"></script>
+</body>
+</html>
